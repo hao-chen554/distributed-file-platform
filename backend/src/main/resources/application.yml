@@ -1,0 +1,74 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: distributed-file-platform
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3307/file_platform?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:root123456}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      database: ${REDIS_DATABASE:0}
+  servlet:
+    multipart:
+      max-file-size: 128MB
+      max-request-size: 128MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+knife4j:
+  enable: true
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+platform:
+  jwt:
+    secret: "change-this-demo-secret-change-this-demo-secret-2026"
+    expiration-minutes: 1440
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: file-platform
+  upload:
+    chunk-size: 5242880
+    temp-dir: ./data/chunks
+  scheduler:
+    scan-interval-ms: 5000
+    lock-ttl-seconds: 30
+    max-dispatch-count: 5
+  executor:
+    heartbeat-interval-ms: 10000
+    heartbeat-timeout-seconds: 30
+  thread-pools:
+    merge:
+      core-size: 2
+      max-size: 4
+      queue-capacity: 100
+    process:
+      core-size: 4
+      max-size: 8
+      queue-capacity: 200
+    schedule:
+      core-size: 2
+      max-size: 4
+      queue-capacity: 100
+
+logging:
+  level:
+    com.example.fileplatform: info
